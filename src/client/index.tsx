@@ -184,9 +184,10 @@ function GeneralSwapRow(props: PropsRuntime<typeof GENERAL_INTERACTION> & SwapPr
   )
 }
 
-export const inject = ['shortcuts', 'locale', 'slots'] as const
+export const inject = ['shortcuts', 'locale', 'slots'] satisfies (keyof Context)[]
+type PluginContext = Pick<Context, (typeof inject)[number] | 'effect'>
 
-export function apply(ctx: Context): void {
+export function apply(ctx: PluginContext): void {
   const pairs = createPairs()
   let disposed = false
   let pending: { pair: CommandPair; result: Promise<SwapResult> } | undefined
