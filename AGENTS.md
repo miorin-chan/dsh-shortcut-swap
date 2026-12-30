@@ -5,8 +5,9 @@ Bundle-specific rules for `@miorin/dsh-sidebar-shortcut-swap`, supplementing the
 
 ## Scope
 
-This bundle provides a stateless button, in its detail page and in General Settings,
-that swaps the current left and right sidebar toggle shortcuts on demand.
+This bundle stores command pairs locally and swaps their live bindings only
+on an explicit click in its detail page or in General Settings.
+Enabling, disabling or editing pairs must leave shortcuts alone.
 The [maintenance guide](docs/README.md) records the slot placement, swap/rollback rules, and verification.
 
 ## Documentation and locales

@@ -6,16 +6,16 @@
       "id": "detail",
       "control": "detail",
       "group": "@miorin/dsh-atlas-profile#misc",
-      "keywords": {"zh":["交换","改键","恢复默认"]},
+      "keywords": {"zh":["快捷键","改键","命令配对","倒反天罡"],"en":["shortcuts","command pairs","Flipped sidebars"]},
       "title": {
-        "de": "Verkehrte Seitenleisten",
-        "en": "Flipped sidebars",
-        "es": "Barras invertidas",
-        "fr": "Barres inversées",
-        "ja": "あべこべサイドバー",
-        "pt": "Barras trocadas",
-        "ru": "Шиворот-навыворот",
-        "zh": "倒反天罡"
+        "de": "Tastenkürzel tauschen",
+        "en": "Swap shortcuts",
+        "es": "Intercambiar atajos",
+        "fr": "Échanger les raccourcis",
+        "ja": "ショートカットの入れ替え",
+        "pt": "Trocar atalhos",
+        "ru": "Обмен сочетаниями клавиш",
+        "zh": "交换快捷键"
       }
     }
   ]

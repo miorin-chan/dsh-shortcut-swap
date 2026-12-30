@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Rename Flipped sidebars to Swap shortcuts and support multiple locally saved pairs of editable commands.
+  Adding and removing pairs leaves the native key bindings unchanged.
+
 ## 0.1.5 — 2026-12-28
 
 - Minify the client script and generate a source map for debugging.

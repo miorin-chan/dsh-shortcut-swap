@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Flipped sidebars",
-    "description": "Swap the shortcuts of the left and right sidebars with one button, here or in Settings > General. Click again to swap back.",
+    "title": "Swap shortcuts",
+    "description": "Swap the current shortcuts of two commands with one click. Save pairs here, then swap them here or in Settings > General.",
     "detail": "docs/DETAIL.md"
   }
 }

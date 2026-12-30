@@ -1,17 +1,22 @@
-# Flipped sidebars
+# Swap shortcuts
 
 [简体中文](README.zh.md)
 
-Adds a stateless **Swap shortcuts** button in both the plugin detail page and **Settings → General** (directly
-under **Keyboard shortcuts**).
+Swap the current keyboard shortcuts of two commands without first clearing either one by hand.
+The package name remains `@miorin/dsh-sidebar-shortcut-swap` for existing installations.
 
-Enabling the plugin never changes your shortcuts automatically.
-Each click reads the live bindings of `sidebar.left.toggle` and `sidebar.right.toggle` at that moment and swaps them
-in native **Keyboard shortcuts**—whether they are factory defaults, custom bindings, or one bound and one unset.
-Clicking again swaps the current pair back.
-The plugin stores no state of its own; disabling it only hides the button and leaves your saved bindings untouched.
+1. Open the plugin page. Select two editable commands or enter their exact IDs, then click **Add pair**.
+   You can save multiple pairs. The sidebar toggles come as a removable example.
+2. Check the displayed keys and click **Swap** here or in **Settings → General** under **Keyboard shortcuts**.
+   If only one command has a shortcut, the key moves to the other command.
+3. Click **Swap** again to reverse the exchange.
+   Each click uses the latest bindings, including intervening edits.
 
-When both commands are unset, already identical, conflicted, or unreadable, the button stays disabled and explains why.
+The plugin saves only the command IDs in this browser or desktop app.
+Adding or removing a pair, enabling the plugin or disabling it leaves the native shortcuts untouched.
+Swapped keys remain in **Keyboard shortcuts**.
+If a command is unavailable, both keys are identical or unset, or the settings are unreadable or conflicted,
+the row explains why swapping is disabled.
 
 To install from a source checkout, run `pnpm install --frozen-lockfile`, then choose the directory
 in **Plugins → Add plugin**.
