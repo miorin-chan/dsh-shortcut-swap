@@ -8,8 +8,8 @@ import type {
 } from '@deepseek-ai/dsh-client-shortcuts/protocol'
 import type { CommandPair } from './pairs.js'
 
-export const PACKAGE_NAME = '@miorin/dsh-sidebar-shortcut-swap'
-export const NS = 'dsh-sidebar-shortcut-swap'
+export const PACKAGE_NAME = '@miorin/dsh-shortcut-swap'
+export const NS = 'dsh-shortcut-swap'
 
 type ProfileKey = `${Shortcuts['runtime']}:${Shortcuts['platform']}`
 type Override = { readonly has: false } | { readonly has: true; readonly binding: ShortcutBinding | null }

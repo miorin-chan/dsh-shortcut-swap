@@ -20,6 +20,10 @@ export function createPairs() {
   return createPreferenceField({
     key: `${PACKAGE_NAME}/pairs.v1`,
     codec: jsonPreferenceCodec(normalize),
-    storage: () => window.localStorage,
+    // Read pre-rename pairs until the first edit, including an explicitly cleared list.
+    storage: {
+      getItem: key => window.localStorage.getItem(key) ?? window.localStorage.getItem('@miorin/dsh-sidebar-shortcut-swap/pairs.v1'),
+      setItem: (key, value) => window.localStorage.setItem(key, value),
+    },
   })
 }

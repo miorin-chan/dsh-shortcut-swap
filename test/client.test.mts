@@ -11,8 +11,8 @@ import TestRenderer, { act } from 'react-test-renderer'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
-const PACKAGE = '@miorin/dsh-sidebar-shortcut-swap'
-const NS = 'dsh-sidebar-shortcut-swap'
+const PACKAGE = '@miorin/dsh-shortcut-swap'
+const NS = 'dsh-shortcut-swap'
 const bundle = loadClientBundle(new URL('../client.js', import.meta.url), {
   expectedId: PACKAGE,
   primitiveOverrides: {
@@ -113,7 +113,7 @@ test('swaps live shortcuts back and forth and adapts to later custom edits witho
   const other = { code: 'KeyG', modifiers: ['meta'] }
   const f = fixture({ overrides: { 'other.command': other } })
   const r = f.render('plugins.bundle.config', { view: 'page' }, 'zh')
-  const btn = () => r.root.findByProps({ 'data-dsh-sidebar-shortcut-swap-button': '' })
+  const btn = () => r.root.findByProps({ 'data-dsh-shortcut-swap-button': '' })
   const keys = () => r.root.findAll(n => n.props['data-keys'] !== undefined).map(n => n.props['data-keys'])
 
   assert.deepEqual(keys(), ['⌘ B', '⌘ ⌥ B'])
@@ -165,7 +165,7 @@ test('disables swap with zero writes when loading, unreadable, unbound, identica
   ]) {
     const f = fixture(opts)
     const r = f.render('settings.general.group.interaction.item')
-    assert.equal(r.root.findByProps({ 'data-dsh-sidebar-shortcut-swap-button': '' }).props.disabled, true)
+    assert.equal(r.root.findByProps({ 'data-dsh-shortcut-swap-button': '' }).props.disabled, true)
     assert.equal(r.root.findAllByProps({ role: 'alert' }).length > 0, alert)
     assert.equal((await f.injected().swap([LEFT, RIGHT])).ok, false)
     assert.deepEqual(f.calls, [])
@@ -181,7 +181,7 @@ test('summary view returns null and general settings row triggers swap', async (
   act(() => summary.unmount())
 
   const general = f.render('settings.general.group.interaction.item')
-  await act(async () => { general.root.findByProps({ 'data-dsh-sidebar-shortcut-swap-button': '' }).props.onClick() })
+  await act(async () => { general.root.findByProps({ 'data-dsh-shortcut-swap-button': '' }).props.onClick() })
   assert.deepEqual(f.effective(), { left: rightKey, right: leftKey })
   act(() => general.unmount())
   f.dispose()
@@ -195,7 +195,7 @@ test('retries harmless stale once, aborts on changed sidebar bindings, and rolls
 
   const changed = fixture({ staleAt: 1, beforeStale: p => ({ ...p, [LEFT]: customKey }) })
   const r = changed.render('settings.general.group.interaction.item')
-  await act(async () => { r.root.findByProps({ 'data-dsh-sidebar-shortcut-swap-button': '' }).props.onClick() })
+  await act(async () => { r.root.findByProps({ 'data-dsh-shortcut-swap-button': '' }).props.onClick() })
   assert.equal(changed.calls.length, 1)
   assert.equal(r.root.findAllByProps({ role: 'alert' }).length, 1)
   act(() => r.unmount())
@@ -238,12 +238,16 @@ test('retries harmless stale once, aborts on changed sidebar bindings, and rolls
   overlap.dispose()
 })
 
-function withPairs(t, initial = null) {
+function withPairs(t, initial = null, legacy = null) {
   const previous = Object.getOwnPropertyDescriptor(globalThis, 'window')
   let stored = initial
   const writes = []
   const localStorage = {
-    getItem(key) { assert.equal(key, PAIRS); return stored },
+    getItem(key) {
+      if (key === '@miorin/dsh-sidebar-shortcut-swap/pairs.v1') return legacy
+      assert.equal(key, PAIRS)
+      return stored
+    },
     setItem(key, value) { assert.equal(key, PAIRS); writes.push(value); stored = value },
   }
   Object.defineProperty(globalThis, 'window', { configurable: true, value: { localStorage } })
@@ -253,6 +257,27 @@ function withPairs(t, initial = null) {
   })
   return { localStorage, writes, read: () => JSON.parse(stored) }
 }
+
+test('reads old pairs without writes and keeps an empty new list across restarts', t => {
+  const storage = withPairs(t, null, JSON.stringify([[FIRST, SECOND]]))
+  const f = fixture()
+  assert.deepEqual(f.injected().hooks.pairs.getSnapshot(), [[FIRST, SECOND]])
+  assert.deepEqual(storage.writes, [])
+  assert.equal(f.injected().save([]), true)
+  assert.deepEqual(storage.read(), [])
+  assert.deepEqual(f.calls, [])
+  f.dispose()
+  const restarted = fixture()
+  assert.deepEqual(restarted.injected().hooks.pairs.getSnapshot(), [])
+  restarted.dispose()
+})
+
+test('keeps a cleared legacy list empty', t => {
+  withPairs(t, null, '[]')
+  const f = fixture()
+  assert.deepEqual(f.injected().hooks.pairs.getSnapshot(), [])
+  f.dispose()
+})
 
 function editor(f) {
   const page = f.render('plugins.bundle.config', { view: 'page' })
@@ -270,7 +295,7 @@ test('pairs persist only IDs across restarts, update both slots, and swap only t
   const storage = withPairs(t)
   const f = fixture()
   const general = f.render('settings.general.group.interaction.item')
-  const swaps = () => general.root.findAll(n => n.type === 'button' && n.props['data-dsh-sidebar-shortcut-swap-button'] !== undefined)
+  const swaps = () => general.root.findAll(n => n.type === 'button' && n.props['data-dsh-shortcut-swap-button'] !== undefined)
   const ui = editor(f)
   assert.equal(storage.writes.length, 0)
   assert.equal(swaps().length, 1)

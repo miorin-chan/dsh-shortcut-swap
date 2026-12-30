@@ -5,9 +5,9 @@ const pilot: Pilot = {
   scenes: [{
     id: 'main',
     async capture(page, context) {
-      await openPackage(page, '@miorin/dsh-sidebar-shortcut-swap', context.locale)
-      const finder = q('[data-dsh-sidebar-shortcut-swap-settings]')
-      await page.waitFor(`!!${q('[data-dsh-sidebar-shortcut-swap-button]:enabled')}`)
+      await openPackage(page, '@miorin/dsh-shortcut-swap', context.locale)
+      const finder = q('[data-dsh-shortcut-swap-settings]')
+      await page.waitFor(`!!${q('[data-dsh-shortcut-swap-button]:enabled')}`)
       const witness = await page.waitFor(`${finder}?.innerText.trim()`)
       return { finder, padding: 16, isolate: true, witness }
     },

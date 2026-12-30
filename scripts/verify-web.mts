@@ -5,11 +5,11 @@ import { nativeSetBundleEnabled } from '../../../tools/atlas-leaf-pilot/standalo
 import { runDisposableWebProfile } from '../../../tools/dsh-web-drive/lib/harness.mts'
 import { byText, dismissWelcomeNotice } from '../../../tools/dsh-web-drive/lib/page.mts'
 
-const owner = '@miorin/dsh-sidebar-shortcut-swap'
+const owner = '@miorin/dsh-shortcut-swap'
 const plugin = fileURLToPath(new URL('../', import.meta.url))
 const editor = '.dsh-sss-editor'
-const rows = `document.querySelectorAll('[data-dsh-sidebar-shortcut-swap-pair]')`
-const buttons = `document.querySelectorAll('[data-dsh-sidebar-shortcut-swap-button]')`
+const rows = `document.querySelectorAll('[data-dsh-shortcut-swap-pair]')`
+const buttons = `document.querySelectorAll('[data-dsh-shortcut-swap-button]')`
 const prefs = `localStorage.getItem('dsh.keybindings.v1')`
 const savedPairs = `JSON.parse(localStorage.getItem('${owner}/pairs.v1'))`
 const keys = `[...${rows}[1].querySelectorAll('.dsh-sss-badge')].map(el => el.textContent)`
@@ -37,7 +37,7 @@ for (const [theme, locale] of [['light', 'zh'], ['dark', 'en']] as const) {
     const before = await page.eval(keys) as string[]
     assert.equal(before.length, 2)
     await clickControl(page, `${buttons}[1]`, 'swap new command pair')
-    await page.waitFor(`!${buttons}[1].disabled && !!document.querySelector('[data-dsh-sidebar-shortcut-swap-settings] [role=status]')`)
+    await page.waitFor(`!${buttons}[1].disabled && !!document.querySelector('[data-dsh-shortcut-swap-settings] [role=status]')`)
     assert.deepEqual(await page.eval(keys), before.toReversed())
     const swapped = await page.eval(prefs)
     assert.notEqual(swapped, initial)
@@ -49,7 +49,7 @@ for (const [theme, locale] of [['light', 'zh'], ['dark', 'en']] as const) {
     assert.equal(await page.eval(prefs), swapped)
     await clickControl(page, q('button[data-signed-out=true][aria-haspopup=menu]'), 'account menu')
     await clickControl(page, byText(locale === 'zh' ? '设置' : 'Settings', '[role=menuitem]'), 'general settings')
-    const general = q('[data-dsh-sidebar-shortcut-swap-general]')
+    const general = q('[data-dsh-shortcut-swap-general]')
     await page.waitFor(`${general}?.querySelectorAll('button').length === 2`)
     await page.eval(`${general}.querySelectorAll('button')[1].focus()`)
     await page.key('Enter')
@@ -62,7 +62,7 @@ for (const [theme, locale] of [['light', 'zh'], ['dark', 'en']] as const) {
     await page.session.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 850, deviceScaleFactor: 1, mobile: false })
     await page.waitFor(`${q(editor)}?.clientWidth > 0 && ${q(editor)}.clientWidth < 390`)
     await page.eval(`${q(editor)}.scrollIntoView({block: 'center', behavior: 'instant'})`)
-    await page.waitFor(`['${editor}', '[data-dsh-sidebar-shortcut-swap-settings]'].every(selector => {
+    await page.waitFor(`['${editor}', '[data-dsh-shortcut-swap-settings]'].every(selector => {
       const el = document.querySelector(selector)
       const box = el.getBoundingClientRect()
       return box.width > 0 && box.left >= 0 && box.right <= innerWidth && el.scrollWidth <= el.clientWidth + 1

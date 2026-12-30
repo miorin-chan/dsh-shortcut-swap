@@ -7,16 +7,17 @@
 
 插件注入 `shortcuts`、`locale` 和 `slots` 服务。
 [pairs.ts](../src/client/pairs.ts) 通过 `@miorin/dsh-client-preferences/storage` 管理本地偏好，
-键为 `@miorin/dsh-sidebar-shortcut-swap/pairs.v1`，值为两个命令 ID 组成的数组列表。
-未配置时显示左右侧栏示例，空列表原样保留。
+键为 `@miorin/dsh-shortcut-swap/pairs.v1`，值为两个命令 ID 组成的数组列表。
+新键不存在时，读取同一来源的旧键 `@miorin/dsh-sidebar-shortcut-swap/pairs.v1`，下次编辑仅保存到新键。
+两个键均未配置时显示左右侧栏示例。任一键存有空列表时保留空列表，新键优先。
 启停时不写入偏好和快捷键。
 
 两个原生插槽共用配对列表和进行中的交换请求，实时订阅 `shortcuts.config` 与 `shortcuts.catalog` 显示当前键位。
 详情页的命令候选仅取自可编辑目录，交换前重新查找命令并使用宿主返回的 ID，忽略固定操作和已卸载的命令。
 
-- 插件详情页：`plugins.bundle.config`（键为 `@miorin/dsh-sidebar-shortcut-swap`，仅 `view === 'page'` 渲染），
+- 插件详情页：`plugins.bundle.config`（键为 `@miorin/dsh-shortcut-swap`，仅 `view === 'page'` 渲染），
   使用 `@miorin/dsh-plugin-knobs-ui` 与 `@deepseek-ai/dsh-client-ui-primitives` 遵循工作区设置面板样式规范。
-- 通用设置交互分组：`settings.general.group.interaction.item`（`id: 'dsh-sidebar-shortcut-swap'`，`order: 25`），
+- 通用设置交互分组：`settings.general.group.interaction.item`（`id: 'dsh-shortcut-swap'`，`order: 25`），
   紧接原生「快捷键」行（`order: 20`）下方，沿用通用设置卡片行排版、分隔线与按钮样式。
 
 点击交换按钮时，[swap.ts](../src/client/swap.ts) 读取点击瞬间的实时绑定与配置档覆盖状态：
@@ -33,8 +34,8 @@
 ## 验证
 
 运行 `pnpm install --frozen-lockfile`、`pnpm test` 和 `pnpm run check`。
-从工作区根运行 `node tools/new-dsh-plugin/cli.mts --check plugins/dsh-sidebar-shortcut-swap`。
-运行 `node tools/dsh-verify-web.mts dsh-sidebar-shortcut-swap`，
+从工作区根运行 `node tools/new-dsh-plugin/cli.mts --check plugins/dsh-shortcut-swap`。
+运行 `node tools/dsh-verify-web.mts dsh-shortcut-swap`，
 由[实机脚本](../scripts/verify-web.mts)在一次性 profile 中验证增删配对、真实交换、启停、键盘操作与窄屏布局。
 详情图通过[截图场景](../scripts/shots.mts)生成。
 升级后还要核对以下行为：

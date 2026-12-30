@@ -1,5 +1,5 @@
 # Activates the bundle. The Host half is inert; the Client half ships through
 # package.json `dsh.client` and handles local command pairs and explicit swaps.
 - insert:
-    - id: dsh-sidebar-shortcut-swap
-      name: '@miorin/dsh-sidebar-shortcut-swap'
+    - id: dsh-shortcut-swap
+      name: '@miorin/dsh-shortcut-swap'

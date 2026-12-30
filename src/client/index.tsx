@@ -134,12 +134,12 @@ function PairRows({ props, editable }: { props: SwapProps; editable: boolean }) 
             : <span className="dsh-sss-badge" data-unbound="">{t('unbound')}</span>)}
         </span>
       )
-      const preview = <span className="dsh-sss-pair" data-dsh-sidebar-shortcut-swap-pair="">
+      const preview = <span className="dsh-sss-pair" data-dsh-shortcut-swap-pair="">
         {entry(left, pair[0])}<span className="dsh-sss-arrow" aria-hidden="true">⇄</span>{entry(right, pair[1])}
       </span>
       const button = <Button variant="outline" size="sm" className={editable ? undefined : 'dsh-sss-general-button'}
         disabled={disabled} aria-describedby={message && statusId} aria-label={`${t('swap')} · ${names}`}
-        data-dsh-sidebar-shortcut-swap-button="" onClick={async () => {
+        data-dsh-shortcut-swap-button="" onClick={async () => {
           if (disabled) return
           setBusy(pair)
           setNotice(undefined)
@@ -167,7 +167,7 @@ function BundleSwapPanel(props: PropsRuntime<typeof BUNDLE_CONFIG> & SwapProps) 
   if (props.view !== 'page') return null
   return (
     <KnobsPanel scope={PACKAGE_NAME} heading={props.t('sectionTitle')} note={props.t('localOnly')}
-      styles={EDITOR_CSS} data-dsh-sidebar-shortcut-swap-settings="">
+      styles={EDITOR_CSS} data-dsh-shortcut-swap-settings="">
       <PairRows props={props} editable />
     </KnobsPanel>
   )
@@ -175,7 +175,7 @@ function BundleSwapPanel(props: PropsRuntime<typeof BUNDLE_CONFIG> & SwapProps) 
 
 function GeneralSwapRow(props: PropsRuntime<typeof GENERAL_INTERACTION> & SwapProps) {
   return (
-    <div className="dsh-sss-general" data-dsh-sidebar-shortcut-swap-general="">
+    <div className="dsh-sss-general" data-dsh-shortcut-swap-general="">
       <style>{GENERAL_CSS}</style>
       {props.t('sectionTitle')}
       <p>{props.t('manage')}</p>

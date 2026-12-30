@@ -3,7 +3,10 @@
 [简体中文](README.zh.md)
 
 Swap the current keyboard shortcuts of two commands without first clearing either one by hand.
-The package name remains `@miorin/dsh-sidebar-shortcut-swap` for existing installations.
+
+To migrate, disable `@miorin/dsh-sidebar-shortcut-swap` and install `@miorin/dsh-shortcut-swap`.
+Check your saved pairs in the same browser origin or desktop app, then remove the old plugin.
+Your native shortcuts stay unchanged.
 
 1. Open the plugin page. Select two editable commands or enter their exact IDs, then click **Add pair**.
    You can save multiple pairs. The sidebar toggles come as a removable example.

@@ -1,6 +1,6 @@
 {
-  "name": "@miorin/dsh-sidebar-shortcut-swap",
-  "version": "0.1.6",
+  "name": "@miorin/dsh-shortcut-swap",
+  "version": "0.1.7",
   "license": "MIT",
   "description": "Save command pairs and swap their current keyboard shortcuts on demand.",
   "type": "module",
@@ -86,10 +86,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/miorin-chan/dsh-sidebar-shortcut-swap.git"
+    "url": "git+https://github.com/miorin-chan/dsh-shortcut-swap.git"
   },
-  "homepage": "https://github.com/miorin-chan/dsh-sidebar-shortcut-swap#readme",
+  "homepage": "https://github.com/miorin-chan/dsh-shortcut-swap#readme",
   "bugs": {
-    "url": "https://github.com/miorin-chan/dsh-sidebar-shortcut-swap/issues"
+    "url": "https://github.com/miorin-chan/dsh-shortcut-swap/issues"
   }
 }

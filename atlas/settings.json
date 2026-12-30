@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "owner": "@miorin/dsh-sidebar-shortcut-swap",
+  "owner": "@miorin/dsh-shortcut-swap",
   "items": [
     {
       "id": "detail",

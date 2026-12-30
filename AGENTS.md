@@ -1,6 +1,6 @@
 # Agent Guidelines
 
-Bundle-specific rules for `@miorin/dsh-sidebar-shortcut-swap`, supplementing the enclosing workspace `AGENTS.md`,
+Bundle-specific rules for `@miorin/dsh-shortcut-swap`, supplementing the enclosing workspace `AGENTS.md`,
 `AGENTS.local.md`, `plugins/AGENTS.md`, and `.agents/skills/`.
 
 ## Scope

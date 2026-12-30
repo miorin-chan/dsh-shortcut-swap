@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.7 — 2026-12-30
+
+- Move to `@miorin/dsh-shortcut-swap` and keep saved command pairs from the previous package.
+
 ## 0.1.6 — 2026-12-30
 
 - Rename Flipped sidebars to Swap shortcuts and support multiple locally saved pairs of editable commands.
