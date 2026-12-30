@@ -1,14 +1,14 @@
 {
   "name": "@miorin/dsh-sidebar-shortcut-swap",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "license": "MIT",
-  "description": "Adds a stateless button to swap the current left and right sidebar shortcuts on demand.",
+  "description": "Save command pairs and swap their current keyboard shortcuts on demand.",
   "type": "module",
   "keywords": [
     "deepseek-harness",
     "dsh",
     "dsh-plugin",
-    "sidebar",
+    "keyboard",
     "shortcuts"
   ],
   "exports": {
@@ -29,11 +29,13 @@
     "docs/README.md",
     "docs/DETAIL.md",
     "docs/DETAIL.zh.md",
+    "docs/assets/screenshots/",
+    "THIRD-PARTY-NOTICES.md",
     "README.zh.md",
     "DESIGN.md"
   ],
   "engines": {
-    "dsh": ">=0.4.0-rc.1 <0.4.1-0"
+    "dsh": ">=0.4.1-alpha.1 <0.4.2-0"
   },
   "dsh": {
     "bundle": {
@@ -45,8 +47,7 @@
       "inject": [
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-shortcuts",
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-ui-sidebar-right"
+        "@deepseek-ai/dsh-client-ui-renderer"
       ]
     }
   },
@@ -60,16 +61,17 @@
     "check": "pnpm run build:tools && pnpm run test:unit && pnpm run typecheck && node scripts/build.mjs --check && node scripts/sync-types.mjs --check"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.3.0",
-    "@deepseek-ai/dsh-client-locale": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-client-shortcuts": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-client-store": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-plugin-manager": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-primitives": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-renderer": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-settings": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-slots": "0.4.0-rc.1",
-    "@miorin/dsh-plugin-knobs-ui": "0.1.2",
+    "@deepseek-ai/cordis": "4.3.1-alpha.1",
+    "@deepseek-ai/dsh-client-locale": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-shortcuts": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-store": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-plugin-manager": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-settings": "0.4.1-alpha.1",
+    "@deepseek-ai/dsh-client-ui-slots": "0.4.1-alpha.1",
+    "@miorin/dsh-client-preferences": "0.1.0",
+    "@miorin/dsh-plugin-knobs-ui": "0.1.6",
     "@miorin/dsh-plugin-test-kit": "0.1.1",
     "@types/node": "22.20.5",
     "@types/react": "19.3.3",

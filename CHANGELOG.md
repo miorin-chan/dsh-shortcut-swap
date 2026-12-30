@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.6 — 2026-12-30
 
 - Rename Flipped sidebars to Swap shortcuts and support multiple locally saved pairs of editable commands.
   Adding and removing pairs leaves the native key bindings unchanged.
