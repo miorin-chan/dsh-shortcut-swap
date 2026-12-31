@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { clickControl, openPackage, q } from '../../../packages/dsh-plugin-shots/dist/index.js'
 import { nativeSetBundleEnabled } from '../../../tools/atlas-leaf-pilot/standalone-env.mts'
 import { runDisposableWebProfile } from '../../../tools/dsh-web-drive/lib/harness.mts'
-import { byText, dismissWelcomeNotice } from '../../../tools/dsh-web-drive/lib/page.mts'
+import { dismissWelcomeNotice } from '../../../tools/dsh-web-drive/lib/page.mts'
 
 const owner = '@miorin/dsh-shortcut-swap'
 const plugin = fileURLToPath(new URL('../', import.meta.url))
@@ -47,15 +47,9 @@ for (const [theme, locale] of [['light', 'zh'], ['dark', 'en']] as const) {
     await nativeSetBundleEnabled(page, owner, true)
     await page.waitFor(`${rows}.length === 2 && !${buttons}[1].disabled`)
     assert.equal(await page.eval(prefs), swapped)
-    await clickControl(page, q('button[data-signed-out=true][aria-haspopup=menu]'), 'account menu')
-    await clickControl(page, byText(locale === 'zh' ? '设置' : 'Settings', '[role=menuitem]'), 'general settings')
-    const general = q('[data-dsh-shortcut-swap-general]')
-    await page.waitFor(`${general}?.querySelectorAll('button').length === 2`)
-    await page.eval(`${general}.querySelectorAll('button')[1].focus()`)
+    await page.eval(`${buttons}[1].focus()`)
     await page.key('Enter')
-    await page.waitFor(`!!${general}.querySelector('[role=status]')`)
-    await page.key('Escape')
-    await page.waitFor(`!${general} && ${rows}.length === 2`)
+    await page.waitFor(`!${buttons}[1].disabled && !!document.querySelector('[data-dsh-shortcut-swap-settings] [role=status]')`)
     await page.waitFor(`JSON.stringify(${keys}) === ${JSON.stringify(JSON.stringify(before))}`)
     await clickControl(page, `document.querySelectorAll('[data-sss-remove]')[1]`, 'remove command pair')
     await page.waitFor(`${rows}.length === 1 && ${savedPairs}.length === 1`)

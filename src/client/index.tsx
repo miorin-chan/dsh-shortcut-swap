@@ -6,7 +6,6 @@ import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
 import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
 import { Button, IconKeyboardOutlineMedium, Input, ShortcutKeys, StateDot } from '@deepseek-ai/dsh-client-ui-primitives'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
 import { KnobRow, KnobsPanel } from '@miorin/dsh-plugin-knobs-ui'
 import { useId, useState } from 'react'
@@ -15,7 +14,6 @@ import { createPairs, samePair, type CommandPair } from './pairs.js'
 import { inspectSwap, NS, PACKAGE_NAME, swapCurrentBindings, type SwapResult } from './swap.js'
 
 const BUNDLE_CONFIG = 'plugins.bundle.config'
-const GENERAL_INTERACTION = 'settings.general.group.interaction.item'
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface LocaleNamespaceMap {
@@ -35,7 +33,7 @@ interface SwapInjected {
 
 type SwapProps = PropsLocale<typeof NS> & InjectFace<SwapInjected>
 
-const PAIR_CSS = `
+const EDITOR_CSS = `
   .dsh-sss-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
   .dsh-sss-entry { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
   .dsh-sss-entry .dsh-sss-badge { display: inline-flex; justify-content: center; align-items: center; box-sizing: border-box; min-height: 22px; padding: 0 8px; border-radius: 8px; background: var(--dsw-alias-bg-module-platform); color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 16px; white-space: nowrap; }
@@ -43,23 +41,10 @@ const PAIR_CSS = `
   .dsh-sss-arrow { color: var(--dsw-alias-label-tertiary); user-select: none; }
   .dsh-sss-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   @container (max-width: 440px) { .dsh-sss-pair { flex-direction: column; align-items: flex-start; gap: 4px; } .dsh-sss-arrow { display: none; } }
-`
-
-const EDITOR_CSS = `${PAIR_CSS}
   .dsh-sss-editor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: 8px; }
   .dsh-sss-editor .dsh-sss-input { box-sizing: border-box; width: 100%; height: 32px; min-width: 0; }
   @container (max-width: 520px) { .dsh-sss-editor { grid-template-columns: minmax(0, 1fr); justify-items: start; } }
   @media (pointer: coarse) { .dsh-sss-editor input { font-size: 16px; } }
-`
-
-const GENERAL_CSS = `${PAIR_CSS}
-  .dsh-sss-general { min-width: 0; container-type: inline-size; padding: 16px 0; color: var(--dsw-alias-label-primary); font-size: 14px; line-height: 22px; }
-  .dsh-sss-general-inner { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; margin-top: 12px; }
-  .dsh-sss-general-text { flex: 1 1 200px; min-width: 0; font-size: 13px; }
-  .dsh-sss-general p { margin: 4px 0 0; font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-tertiary); overflow-wrap: anywhere; }
-  .dsh-sss-general p[role='alert'] { color: var(--dsw-alias-state-error-primary); }
-  .dsh-sss-general .dsh-sss-general-button { flex-shrink: 0; height: 36px; min-width: 90px; }
-  @container (max-width: 440px) { .dsh-sss-general-inner { flex-wrap: wrap; align-items: flex-start; } .dsh-sss-general-text { flex-basis: 100%; } }
 `
 
 function PairEditor({ catalog, pairs, onSave, t }: {
@@ -102,8 +87,7 @@ function PairEditor({ catalog, pairs, onSave, t }: {
   )
 }
 
-function PairRows({ props, editable }: { props: SwapProps; editable: boolean }) {
-  const { useConfig, useCatalog, usePairs, t, save, swap } = props
+function PairRows({ useConfig, useCatalog, usePairs, t, save, swap }: SwapProps) {
   const config = useConfig(s => s)
   const catalog = useCatalog(s => s)
   const pairs = usePairs(s => s)
@@ -137,7 +121,7 @@ function PairRows({ props, editable }: { props: SwapProps; editable: boolean }) 
       const preview = <span className="dsh-sss-pair" data-dsh-shortcut-swap-pair="">
         {entry(left, pair[0])}<span className="dsh-sss-arrow" aria-hidden="true">⇄</span>{entry(right, pair[1])}
       </span>
-      const button = <Button variant="outline" size="sm" className={editable ? undefined : 'dsh-sss-general-button'}
+      const button = <Button variant="outline" size="sm"
         disabled={disabled} aria-describedby={message && statusId} aria-label={`${t('swap')} · ${names}`}
         data-dsh-shortcut-swap-button="" onClick={async () => {
           if (disabled) return
@@ -145,12 +129,7 @@ function PairRows({ props, editable }: { props: SwapProps; editable: boolean }) 
           setNotice(undefined)
           try { setNotice({ pair, result: await swap(pair) }) } finally { setBusy(undefined) }
         }}>{active && <StateDot state="ongoing" size={12} />}{t('swap')}</Button>
-      const key = JSON.stringify(pair)
-      if (!editable) return <div className="dsh-sss-general-inner" key={key} aria-busy={active}>
-        <div className="dsh-sss-general-text">{preview}{message && <p id={statusId} role={tone}>{t(message)}</p>}</div>
-        {button}
-      </div>
-      return <KnobRow key={key} wrap="wide" title={preview} description={pair.join(' ⇄ ')} aria-busy={active}
+      return <KnobRow key={JSON.stringify(pair)} wrap="wide" title={preview} description={pair.join(' ⇄ ')} aria-busy={active}
         feedback={message && { id: statusId, text: t(message), tone }}
         control={<div className="dsh-sss-actions">
           {button}
@@ -158,8 +137,8 @@ function PairRows({ props, editable }: { props: SwapProps; editable: boolean }) 
             data-sss-remove="" onClick={() => onSave(pairs.filter(item => item !== pair))}>{t('remove')}</Button>
         </div>} />
     })}
-    {editable && <PairEditor catalog={catalog} pairs={pairs} onSave={onSave} t={t} />}
-    {editable && saveError && <p role="alert" className="knobs-feedback">{t('saveError')}</p>}
+    <PairEditor catalog={catalog} pairs={pairs} onSave={onSave} t={t} />
+    {saveError && <p role="alert" className="knobs-feedback">{t('saveError')}</p>}
   </>
 }
 
@@ -168,19 +147,8 @@ function BundleSwapPanel(props: PropsRuntime<typeof BUNDLE_CONFIG> & SwapProps) 
   return (
     <KnobsPanel scope={PACKAGE_NAME} heading={props.t('sectionTitle')} note={props.t('localOnly')}
       styles={EDITOR_CSS} data-dsh-shortcut-swap-settings="">
-      <PairRows props={props} editable />
+      <PairRows {...props} />
     </KnobsPanel>
-  )
-}
-
-function GeneralSwapRow(props: PropsRuntime<typeof GENERAL_INTERACTION> & SwapProps) {
-  return (
-    <div className="dsh-sss-general" data-dsh-shortcut-swap-general="">
-      <style>{GENERAL_CSS}</style>
-      {props.t('sectionTitle')}
-      <p>{props.t('manage')}</p>
-      <PairRows props={props} editable={false} />
-    </div>
   )
 }
 
@@ -208,5 +176,4 @@ export function apply(ctx: PluginContext): void {
   ctx.effect(() => () => { disposed = true; pairs.dispose() }, `${NS}: lifecycle`)
   ctx.effect(() => ctx.locale.register(NS, LABELS), `${NS}: dictionaries`)
   ctx.slots.inject(BUNDLE_CONFIG, () => ctx.slots.register({ name: BUNDLE_CONFIG, key: PACKAGE_NAME, locale: NS, inject: injected }, BundleSwapPanel))
-  ctx.slots.inject(GENERAL_INTERACTION, () => ctx.slots.register({ name: GENERAL_INTERACTION, id: NS, order: 25, locale: NS, inject: injected }, GeneralSwapRow))
 }

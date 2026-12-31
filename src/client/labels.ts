@@ -1,7 +1,6 @@
 const en = {
   sectionTitle: 'Swap shortcuts',
   localOnly: 'Command pairs are saved only in this browser or desktop app.',
-  manage: 'Manage pairs on the Swap shortcuts plugin page.',
   addTitle: 'New command pair',
   description: 'Select two commands or enter their IDs. Only Swap changes the shortcuts.',
   first: 'First command ID',
@@ -26,7 +25,6 @@ export const LABELS = {
   zh: {
     sectionTitle: '交换快捷键',
     localOnly: '命令配对仅保存在当前浏览器或桌面应用中。',
-    manage: '在「交换快捷键」插件详情页管理命令配对。',
     addTitle: '新建命令配对',
     description: '选择两条命令或输入命令 ID。只有点击「交换」才会修改键位。',
     first: '第一条命令 ID',
@@ -48,7 +46,6 @@ export const LABELS = {
   ja: {
     sectionTitle: 'ショートカットの入れ替え',
     localOnly: 'コマンドのペアはこのブラウザーまたはデスクトップアプリにのみ保存されます。',
-    manage: '「ショートカットの入れ替え」プラグインの詳細ページでペアを管理できます。',
     addTitle: '新しいコマンドのペア',
     description: 'コマンドを2つ選ぶか、IDを入力します。「入れ替え」を押したときだけ割り当てが変わります。',
     first: '1つ目のコマンドID',
@@ -70,7 +67,6 @@ export const LABELS = {
   de: {
     sectionTitle: 'Tastenkürzel tauschen',
     localOnly: 'Befehlspaare werden nur in diesem Browser oder dieser Desktop-App gespeichert.',
-    manage: 'Verwalten Sie Paare auf der Plugin-Seite „Tastenkürzel tauschen“.',
     addTitle: 'Neues Befehlspaar',
     description: 'Wählen Sie zwei Befehle oder geben Sie ihre IDs ein. Nur „Tauschen“ ändert die Belegung.',
     first: 'Erste Befehls-ID',
@@ -92,7 +88,6 @@ export const LABELS = {
   es: {
     sectionTitle: 'Intercambiar atajos',
     localOnly: 'Los pares de comandos solo se guardan en este navegador o aplicación de escritorio.',
-    manage: 'Gestione los pares en la página del complemento «Intercambiar atajos».',
     addTitle: 'Nuevo par de comandos',
     description: 'Elija dos comandos o escriba sus ID. Solo «Intercambiar» cambia los atajos.',
     first: 'ID del primer comando',
@@ -114,7 +109,6 @@ export const LABELS = {
   fr: {
     sectionTitle: 'Échanger les raccourcis',
     localOnly: 'Les paires de commandes sont enregistrées uniquement dans ce navigateur ou cette application de bureau.',
-    manage: 'Gérez les paires sur la page de l’extension « Échanger les raccourcis ».',
     addTitle: 'Nouvelle paire de commandes',
     description: 'Choisissez deux commandes ou saisissez leurs identifiants. Seul « Échanger » modifie les raccourcis.',
     first: 'ID de la première commande',
@@ -136,7 +130,6 @@ export const LABELS = {
   pt: {
     sectionTitle: 'Trocar atalhos',
     localOnly: 'Os pares de comandos são salvos apenas neste navegador ou aplicativo de computador.',
-    manage: 'Gerencie os pares na página do plugin “Trocar atalhos”.',
     addTitle: 'Novo par de comandos',
     description: 'Escolha dois comandos ou digite os IDs. Só o botão “Trocar” altera os atalhos.',
     first: 'ID do primeiro comando',
@@ -158,7 +151,6 @@ export const LABELS = {
   ru: {
     sectionTitle: 'Обмен сочетаниями клавиш',
     localOnly: 'Пары команд сохраняются только в этом браузере или настольном приложении.',
-    manage: 'Настройте пары на странице плагина «Обмен сочетаниями клавиш».',
     addTitle: 'Новая пара команд',
     description: 'Выберите две команды или введите их ID. Только кнопка «Поменять» меняет сочетания.',
     first: 'ID первой команды',

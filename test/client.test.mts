@@ -71,15 +71,15 @@ function fixture({ overrides = {}, status: initialStatus = 'ready', missing = fa
   const ctx = createTestContext({ services: { shortcuts } })
   plugin.apply(ctx)
 
-  const injected = (name = 'plugins.bundle.config') => ctx.slots.require(name).options.inject()
-  const render = (name, extra = {}, locale = 'en') => {
+  const entry = ctx.slots.require('plugins.bundle.config')
+  const injected = () => entry.options.inject()
+  const render = (view = 'page', locale = 'en') => {
     if (ctx.locale.getSnapshot().active !== locale) {
       act(() => { ctx.locale.setLocale(locale) })
     }
-    const entry = ctx.slots.require(name)
     let renderer
     act(() => {
-      renderer = TestRenderer.create(bundle.createSlotElement(entry, { locale: ctx.locale, ownerProps: extra }))
+      renderer = TestRenderer.create(bundle.createSlotElement(entry, { locale: ctx.locale, ownerProps: { view } }))
     })
     return renderer
   }
@@ -99,12 +99,12 @@ function fixture({ overrides = {}, status: initialStatus = 'ready', missing = fa
   }
 }
 
-test('registers slots and 8 locales with zero writes on enable and cleans up on dispose', () => {
+test('registers only the plugin detail panel and 8 locales without writes and cleans up on dispose', () => {
   assert.deepEqual([...plugin.inject], ['shortcuts', 'locale', 'slots'])
   const f = fixture()
   assert.deepEqual(f.calls, [])
   assert.equal(f.ctx.slots.get('plugins.bundle.config').options.key, PACKAGE)
-  assert.equal(f.ctx.slots.get('settings.general.group.interaction.item').options.order, 25)
+  assert.equal(f.ctx.slots.size, 1)
   assertEightLocaleParity(f.ctx.locale.getNamespace(NS))
   f.dispose()
 })
@@ -112,7 +112,7 @@ test('registers slots and 8 locales with zero writes on enable and cleans up on 
 test('swaps live shortcuts back and forth and adapts to later custom edits without state', async () => {
   const other = { code: 'KeyG', modifiers: ['meta'] }
   const f = fixture({ overrides: { 'other.command': other } })
-  const r = f.render('plugins.bundle.config', { view: 'page' }, 'zh')
+  const r = f.render('page', 'zh')
   const btn = () => r.root.findByProps({ 'data-dsh-shortcut-swap-button': '' })
   const keys = () => r.root.findAll(n => n.props['data-keys'] !== undefined).map(n => n.props['data-keys'])
 
@@ -164,7 +164,7 @@ test('disables swap with zero writes when loading, unreadable, unbound, identica
     [{ issue: 'reserved' }, true],
   ]) {
     const f = fixture(opts)
-    const r = f.render('settings.general.group.interaction.item')
+    const r = f.render()
     assert.equal(r.root.findByProps({ 'data-dsh-shortcut-swap-button': '' }).props.disabled, true)
     assert.equal(r.root.findAllByProps({ role: 'alert' }).length > 0, alert)
     assert.equal((await f.injected().swap([LEFT, RIGHT])).ok, false)
@@ -174,16 +174,11 @@ test('disables swap with zero writes when loading, unreadable, unbound, identica
   }
 })
 
-test('summary view returns null and general settings row triggers swap', async () => {
+test('summary view returns null', () => {
   const f = fixture()
-  const summary = f.render('plugins.bundle.config', { view: 'summary' })
-  assert.equal(summary.toJSON(), null)
+  const summary = f.render('summary')
+  assert.ok(!summary.toJSON())
   act(() => summary.unmount())
-
-  const general = f.render('settings.general.group.interaction.item')
-  await act(async () => { general.root.findByProps({ 'data-dsh-shortcut-swap-button': '' }).props.onClick() })
-  assert.deepEqual(f.effective(), { left: rightKey, right: leftKey })
-  act(() => general.unmount())
   f.dispose()
 })
 
@@ -194,7 +189,7 @@ test('retries harmless stale once, aborts on changed sidebar bindings, and rolls
   harmless.dispose()
 
   const changed = fixture({ staleAt: 1, beforeStale: p => ({ ...p, [LEFT]: customKey }) })
-  const r = changed.render('settings.general.group.interaction.item')
+  const r = changed.render()
   await act(async () => { r.root.findByProps({ 'data-dsh-shortcut-swap-button': '' }).props.onClick() })
   assert.equal(changed.calls.length, 1)
   assert.equal(r.root.findAllByProps({ role: 'alert' }).length, 1)
@@ -280,7 +275,7 @@ test('keeps a cleared legacy list empty', t => {
 })
 
 function editor(f) {
-  const page = f.render('plugins.bundle.config', { view: 'page' })
+  const page = f.render()
   const controls = attr => page.root.findAll(n => n.type === 'button' && n.props[attr] !== undefined)
   const add = () => controls('data-sss-add')[0]
   const remove = index => act(() => { controls('data-sss-remove')[index].props.onClick() })
@@ -291,12 +286,11 @@ function editor(f) {
   return { page, enter, add, remove, close: () => act(() => page.unmount()) }
 }
 
-test('pairs persist only IDs across restarts, update both slots, and swap only the clicked live commands', async t => {
+test('pairs persist only IDs across restarts and swap only the clicked live commands', async t => {
   const storage = withPairs(t)
   const f = fixture()
-  const general = f.render('settings.general.group.interaction.item')
-  const swaps = () => general.root.findAll(n => n.type === 'button' && n.props['data-dsh-shortcut-swap-button'] !== undefined)
   const ui = editor(f)
+  const swaps = () => ui.page.root.findAll(n => n.type === 'button' && n.props['data-dsh-shortcut-swap-button'] !== undefined)
   assert.equal(storage.writes.length, 0)
   assert.equal(swaps().length, 1)
   assert.equal(ui.enter(` ${FIRST} `, SECOND), false)
@@ -312,7 +306,6 @@ test('pairs persist only IDs across restarts, update both slots, and swap only t
   assert.equal(swaps().length, 1)
   assert.deepEqual(storage.read(), [[FIRST, SECOND]])
   ui.close()
-  act(() => general.unmount())
   f.dispose()
   assert.equal(f.calls.length, 2)
   assert.equal(storage.writes.length, 2)
@@ -352,14 +345,14 @@ test('rejects incomplete, fixed or missing, repeated and reversed pairs, and kee
   assert.deepEqual(f.calls, [])
 })
 
-test('sanitizes stored pairs without automatic rewrites and isolates overlapping swaps across slots', async t => {
+test('sanitizes stored pairs without automatic rewrites and rejects concurrent swaps of different pairs', async t => {
   const storage = withPairs(t, JSON.stringify([[FIRST, SECOND], [SECOND, FIRST], null, [1, 2], [FIRST, FIRST], [LEFT, RIGHT]]))
   let release
   const gate = new Promise(resolve => { release = resolve })
   const f = fixture({ pauseEdit: async n => { if (n === 1) await gate } })
   assert.deepEqual(f.injected().hooks.pairs.getSnapshot(), [[FIRST, SECOND], [LEFT, RIGHT]])
   const first = f.injected().swap([FIRST, SECOND])
-  assert.equal((await f.injected('settings.general.group.interaction.item').swap([LEFT, RIGHT])).ok, false)
+  assert.equal((await f.injected().swap([LEFT, RIGHT])).ok, false)
   release()
   assert.equal((await first).ok, true)
   assert.deepEqual(f.current(), { [FIRST]: chordKey, [SECOND]: customKey })

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Swap shortcuts",
-    "description": "Swap the current shortcuts of two commands with one click. Save pairs here, then swap them here or in Settings > General.",
+    "description": "Save command pairs on this page and swap the current shortcuts of any pair with one click.",
     "detail": "docs/DETAIL.md"
   }
 }
