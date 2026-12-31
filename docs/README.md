@@ -12,13 +12,10 @@
 两个键均未配置时显示左右侧栏示例。任一键存有空列表时保留空列表，新键优先。
 启停时不写入偏好和快捷键。
 
-两个原生插槽共用配对列表和进行中的交换请求，实时订阅 `shortcuts.config` 与 `shortcuts.catalog` 显示当前键位。
-详情页的命令候选仅取自可编辑目录，交换前重新查找命令并使用宿主返回的 ID，忽略固定操作和已卸载的命令。
-
-- 插件详情页：`plugins.bundle.config`（键为 `@miorin/dsh-shortcut-swap`，仅 `view === 'page'` 渲染），
-  使用 `@miorin/dsh-plugin-knobs-ui` 与 `@deepseek-ai/dsh-client-ui-primitives` 遵循工作区设置面板样式规范。
-- 通用设置交互分组：`settings.general.group.interaction.item`（`id: 'dsh-shortcut-swap'`，`order: 25`），
-  紧接原生「快捷键」行（`order: 20`）下方，沿用通用设置卡片行排版、分隔线与按钮样式。
+插件只向 `plugins.bundle.config` 注册设置面板，键为 `@miorin/dsh-shortcut-swap`，仅在 `view === 'page'` 时渲染。
+面板沿用 `@miorin/dsh-plugin-knobs-ui` 与 `@deepseek-ai/dsh-client-ui-primitives`，
+订阅 `shortcuts.config` 与 `shortcuts.catalog` 显示当前键位。
+命令候选仅取自可编辑目录，交换前重新查找命令并使用宿主返回的 ID，忽略固定操作和已卸载的命令。
 
 点击交换按钮时，[swap.ts](../src/client/swap.ts) 读取点击瞬间的实时绑定与配置档覆盖状态：
 
@@ -40,7 +37,7 @@
 详情图通过[截图场景](../scripts/shots.mts)生成。
 升级后还要核对以下行为：
 
-1. 启用插件零写入，插件详情页与「设置 → 通用设置」交互分组均可见实时键帽与交换按钮。
+1. 启用插件零写入，插件详情页可见实时键帽与交换按钮，「通用设置」中没有插件控件。
 2. 添加多个配对，点击一次只互换当前组，再点一次换回；在原生「快捷键」中自定义其中一项后，点击仍互换最新实时键位。
 3. 一侧清空时点击可把另一侧键位移过去，再点一次移回；两侧均清空或存在冲突时按钮禁用。
-4. 停用插件后两处按钮消失，已保存的原生快捷键保持不变。
+4. 停用插件后详情页的交换控件消失，已保存的配对和原生快捷键保持不变。

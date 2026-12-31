@@ -10,7 +10,7 @@ Your native shortcuts stay unchanged.
 
 1. Open the plugin page. Select two editable commands or enter their exact IDs, then click **Add pair**.
    You can save multiple pairs. The sidebar toggles come as a removable example.
-2. Check the displayed keys and click **Swap** here or in **Settings → General** under **Keyboard shortcuts**.
+2. Check the displayed keys and click **Swap** next to the pair.
    If only one command has a shortcut, the key moves to the other command.
 3. Click **Swap** again to reverse the exchange.
    Each click uses the latest bindings, including intervening edits.
