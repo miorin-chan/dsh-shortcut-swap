@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-shortcut-swap",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "license": "MIT",
   "description": "Save command pairs and swap their current keyboard shortcuts on demand.",
   "type": "module",
